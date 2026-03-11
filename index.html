@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cheeky's Button Box</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background: linear-gradient(135deg,#2b2e4a,#53354a);
+overflow:hidden;
+}
+
+.container{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+position:relative;
+z-index:2;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:20px;
+text-align:center;
+width:350px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.replyBox{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:350px;
+min-height:70px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+color:white;
+font-size:26px;
+font-weight:600;
+}
+
+h1{
+color:white;
+margin-bottom:5px;
+}
+
+p.sub{
+color:white;
+opacity:0.85;
+margin-bottom:20px;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+transition:0.25s;
+}
+
+/* glow effect */
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.compliment{
+background:#ff7ab6;
+color:white;
+}
+
+.bored{
+background:#6fd3ff;
+color:white;
+}
+
+.danger{
+background:#ff5757;
+color:white;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+color:rgba(255,255,255,0.6);
+animation:floatUp 6s linear infinite;
+z-index:1;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+
+100%{
+transform:translateY(-100vh) scale(1.5);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Cheeky's Button Box</h1>
+<p class="sub">Use buttons wisely</p>
+
+<button class="compliment" onclick="showCompliment()">Compliment me</button>
+
+<button class="bored" onclick="showBored()">I'm bored</button>
+
+<button class="danger" onclick="showDanger()">Do not press</button>
+
+</div>
+
+<div class="replyBox" id="message">
+Press a button to see a message
+</div>
+
+</div>
+
+<script>
+
+const compliments = [
+"Your lips. Mmmm so nice",
+"Your pretty eyes, a maze I get lost in them",
+"The way you say ayeeee so cutu",
+"You’re the best thing to ever happen, pretty, cute, hot you",
+"I love u baby cheeky"
+];
+
+const boredMessages = [
+"Go eat something",
+"Eat me",
+"Sleep",
+"Send me a random meme",
+"Annoy me"
+];
+
+const dangerMessages = [
+"I knew you’d press this",
+"Now you owe me a cutu date",
+"Rule breaker che che",
+"One Kelsa u had (to not press)"
+];
+
+function showCompliment(){
+document.getElementById("message").innerText =
+compliments[Math.floor(Math.random()*compliments.length)];
+}
+
+function showBored(){
+document.getElementById("message").innerText =
+boredMessages[Math.floor(Math.random()*boredMessages.length)];
+}
+
+function showDanger(){
+document.getElementById("message").innerText =
+dangerMessages[Math.floor(Math.random()*dangerMessages.length)];
+}
+
+/* floating hearts */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+heart.innerHTML="♥";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
